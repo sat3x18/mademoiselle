@@ -1,0 +1,342 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* TBILISI WEAR - Dark Luxury Design System */
+    --background: 0 0% 4%;
+    --foreground: 40 20% 92%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 40 30% 75%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 40 10% 55%;
+
+    --accent: 38 40% 50%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 20% 92%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 40 30% 75%;
+
+    --radius: 0px;
+
+    /* Custom luxury tokens */
+    --gold: 38 60% 58%;
+    --gold-muted: 38 30% 40%;
+    --champagne: 40 30% 85%;
+    --charcoal: 0 0% 8%;
+    --charcoal-light: 0 0% 14%;
+    --cream: 40 30% 92%;
+    --cream-muted: 40 15% 70%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 60% 58%) 0%, hsl(42 50% 45%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 6%) 0%, hsl(0 0% 2%) 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, hsl(0 0% 4% / 0.8) 100%);
+
+    /* Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 40px hsl(38 60% 58% / 0.15);
+
+    /* Typography */
+    --font-display: "Cormorant Garamond", serif;
+    --font-body: "Inter", sans-serif;
+
+    /* Spacing */
+    --section-padding: 6rem;
+    --container-padding: 1.5rem;
+
+    /* Transitions */
+    --transition-elegant: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 40 30% 75%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 40 30% 75%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 40 20% 92%;
+    --card: 0 0% 6%;
+    --card-foreground: 40 20% 92%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 40 30% 75%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 40 10% 55%;
+    --accent: 38 40% 50%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 20% 92%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 40 30% 75%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 40 30% 75%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 40 30% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  .luxury-container {
+    @apply max-w-[1440px] mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .line-elegant {
+    @apply h-px bg-border;
+  }
+
+  .image-reveal {
+    clip-path: inset(0 100% 0 0);
+    animation: imageReveal 1.2s var(--transition-elegant) forwards;
+  }
+
+  @keyframes imageReveal {
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-500;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .btn-luxury {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-medium tracking-widest uppercase;
+    @apply border border-primary bg-transparent text-primary;
+    @apply transition-all duration-500 ease-out;
+    overflow: hidden;
+  }
+
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: hsl(var(--primary));
+    transform: translateX(-101%);
+    transition: transform 0.5s var(--transition-elegant);
+    z-index: 0;
+  }
+
+  .btn-luxury:hover::before {
+    transform: translateX(0);
+  }
+
+  .btn-luxury span {
+    @apply relative transition-colors duration-500;
+    z-index: 1;
+  }
+
+  .btn-luxury:hover span {
+    @apply text-primary-foreground;
+  }
+
+  .btn-gold {
+    @apply px-10 py-4 text-xs font-medium tracking-[0.2em] uppercase;
+    @apply bg-gold text-primary-foreground;
+    @apply transition-all duration-500;
+    @apply hover:bg-champagne;
+  }
+
+  .text-display {
+    font-family: var(--font-display);
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+  }
+
+  /* Product card styling */
+  .product-card {
+    @apply relative cursor-pointer;
+  }
+
+  .product-card-image {
+    @apply aspect-[3/4] overflow-hidden;
+    background: hsl(var(--charcoal));
+  }
+
+  /* Mobile-optimized product card */
+  @media (max-width: 639px) {
+    .product-card-image {
+      @apply aspect-[2/3];
+    }
+  }
+
+  .product-card-image img {
+    @apply w-full h-full object-cover transition-transform duration-700 ease-out;
+  }
+
+  .product-card:hover .product-card-image img {
+    transform: scale(1.05);
+  }
+
+  /* Navigation link animation */
+  .nav-link {
+    @apply relative text-foreground/80 hover:text-foreground transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-px bg-primary;
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Sale badge */
+  .badge-sale {
+    @apply absolute top-4 left-4 px-3 py-1 text-xs tracking-wider uppercase;
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  .badge-new {
+    @apply absolute top-4 right-4 px-3 py-1 text-xs tracking-wider uppercase;
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+}
